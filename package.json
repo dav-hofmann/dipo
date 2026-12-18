@@ -1,6 +1,6 @@
 {
   "name": "dipo",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "bin": "dist/dipo.js",
   "type": "module",
