@@ -23,7 +23,7 @@ See `deu.m3u` and `deu.clean.m3u` at the project root.
 
 | Before             | After                  |
 | ------------------ | ---------------------- |
-| 30% broken streams | 0 broken streams       |
+| 24% broken streams | 0 broken streams       |
 | 💥️ EPG             | ✅️ Manual, working EPG |
 
 ## Why?
