@@ -1,8 +1,8 @@
 # dipo (deshittify [iptv-org](https://github.com/iptv-org/iptv))
 
-Processes `m3u` lists (any really, not just from iptv-orgfound) with public streams.
+Processes `m3u` lists (any really, not just from iptv-org) with public streams.
 
-- Removes streams that can't be played.
+- Removes streams that can't be connected to.
 - Removes a possible included EPG that matches less than 5% of channels.
 
 ## Requirements
