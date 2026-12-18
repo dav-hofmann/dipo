@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node
+          cache: true
+
+      - run: |
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+          pnpm build
+          mv dist/dipo-linux dist/dipo-linux-x64
+          mv dist/dipo-win.exe dist/dipo-win-x64.exe
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        with:
+          generate_release_notes: true
+          files: |
+            dist/dipo-linux-x64
+            dist/dipo-win-x64.exe

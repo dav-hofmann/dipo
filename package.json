@@ -1,0 +1,26 @@
+{
+  "name": "dipo",
+  "version": "1.0.0",
+  "private": true,
+  "bin": "dist/dipo.js",
+  "type": "module",
+  "scripts": {
+    "build": "del dist && esbuild src/main.ts --bundle --platform=node --format=esm --target=node26 --outfile=dist/dipo.js && pkg . -t node26-linux-x64,node26-win-x64 --output dist/dipo",
+    "format": "oxfmt",
+    "lint": "oxlint",
+    "start": "node src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@yao-pkg/pkg": "^6.26.3",
+    "del-cli": "^8.0.1",
+    "esbuild": "^0.28.2",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9"
+}
