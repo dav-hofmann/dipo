@@ -13,6 +13,8 @@ const XML = `<?xml version="1.0" encoding="UTF-8"?>
   <channel id="One.de"><display-name>One</display-name></channel>
   <channel id='Two&amp;Three.de@HD'><display-name>Two</display-name></channel>
   <programme channel="One.de" start="20260101000000 +0000"><title>Show</title></programme>
+  <channel id="Four.de"><display-name>Four</display-name></channel>
+  <programme channel="Four.de" start="20260101000000 +0000"><title>Show</title></programme>
 </tv>`;
 
 describe("getEpgUrls", () => {
@@ -25,7 +27,7 @@ describe("getEpgUrls", () => {
 describe("extractChannelIds", () => {
   it.each([1, 7, 1000])("extracts ids with chunk size %i", async (size) => {
     expect(await extractChannelIds(chunked(XML, size))).toEqual(
-      new Set(["One.de", "Two&Three.de@HD"]),
+      new Set(["One.de", "Two&Three.de@HD", "Four.de"]),
     );
   });
 });

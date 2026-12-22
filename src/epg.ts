@@ -35,11 +35,7 @@ export async function extractChannelIds(chunks: AsyncIterable<string>) {
       ids.add(decodeXml(id!));
     }
 
-    // XMLTV lists all channels before programmes
-    if (buffer.includes("<programme")) {
-      break;
-    }
-
+    // Channels may be interleaved with programmes, so the whole document has to be scanned
     buffer = buffer.slice(buffer.lastIndexOf("<"));
   }
 
